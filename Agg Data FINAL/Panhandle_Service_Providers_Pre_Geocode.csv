@@ -1,33 +1,55 @@
-Provider_Name,Service_Lines,Address,City,County,Phone,Distance_Calc_Use,Notes,Street_Clean,Geo_ID
-Rehabcenter Regional West,PT; OT; Speech,3911 Avenue B Suite G200,Scottsbluff,Scotts Bluff,308-630-1355,Yes,Inpatient and outpatient; OT specialties include lymphedema and driving rehab,3911 Avenue B,1
-Monument Physical Therapy,PT,3315 10th St,Gering,Scotts Bluff,308-633-5361,Yes,Includes pediatric,3315 10th St,2
-Bluffs Physical Therapy LLC,PT,3510 Ave B,Scottsbluff,Scotts Bluff,308-633-7878,Yes,,3510 Ave B,3
-Synergy Rehab & Performance,PT,1930 E 20th Pl Ste 100 A,Scottsbluff,Scotts Bluff,308-208-6414,Yes,Same building as High Plains Orthotics and Independence Rising,1930 E 20th Pl,4
-Elite Physical Therapy & Wellness,PT,214 W 27th St,Scottsbluff,Scotts Bluff,308-633-2900,Yes,,214 W 27th St,5
-Elite Physical Therapy,PT,1270 10th St 101,Gering,Scotts Bluff,308-633-4440,Yes,,1270 10th St 101,6
-Box Butte General Hospital,PT; OT; Speech; Counseling,2101 Box Butte Ave,Alliance,Box Butte,308-762-6660,Yes,Critical access hospital; PT/OT/Speech via Rehab & Wellness Center; also in MH directory,2101 Box Butte Ave,7
-Alliance Physical & Occupational Therapy,PT; OT,407 Black Hills Ave,Alliance,Box Butte,308-762-6564,Yes,,407 Black Hills Ave,8
-Chadron Hospital & Health Services,PT; OT; Hand therapy,825 Centennial Dr,Chadron,Dawes,308-432-5586,Yes,"Inpatient, outpatient, home health; confirm PT is offered",825 Centennial Dr,9
-Crest View Care Center,PT; OT; Speech,420 Gordon Ave,Chadron,Dawes,308-432-3355,Yes,Nursing home; confirm public outpatient access,420 Gordon Ave,10
-Sidney Regional Medical Center,PT; OT; Speech,1000 Pole Crk Xing,Sidney,Cheyenne,308-254-5825,Yes,Same address as RHC in facility inventory,1000 Pole Crk Xing,11
-Sidney Rehabilitation & Wellness Clinic,PT,1340 10th Ave,Sidney,Cheyenne,308-254-4979,Yes,,1340 10th Ave,12
-Robb Physical Therapy and Chiropractic,PT,1025 10th Ave Unit 101,Sidney,Cheyenne,833-313-7955,Yes,,1025 10th Ave,13
-Hanger Clinic,Prosthetics; Orthotics,210 W 38th St,Scottsbluff,Scotts Bluff,307-222-1724,Yes,"Mon-Fri 8-5; 307 area code, confirm local staffing",210 W 38th St,14
-Orthotic Prosthetic Solutions (OPS),Prosthetics; Orthotics,1012 W 36th St #5,Scottsbluff,Scotts Bluff,970-484-8388,Yes,"Wed 12-4:30 only; 970 area code, confirm local presence",1012 W 36th St,15
-High Plains Orthotics,Prosthetics; Orthotics,1930 E 20th Pl,Scottsbluff,Scotts Bluff,308-632-4641,Yes,"Mon-Thu 8-5, Fri 8-1",1930 E 20th Pl,4
-"Certified Prosthetics & Orthotics, LLC",Prosthetics; Orthotics,2621 5th Ave,Scottsbluff,Scotts Bluff,308-635-3700,Yes,,2621 5th Ave,16
-Regional West Physicians Clinic-Orthopaedics,Orthopedics,2 W 42nd St Ste 120,Scottsbluff,Scotts Bluff,308-630-1717,Confirm,Not a prosthetics provider,2 W 42nd St,17
-CBA Speech Solutions,Speech,212 Box Butte Ave Ste B,Alliance,Box Butte,402-370-9674,Yes,"Pediatric; Mon/Wed 8:30-4:30, Fri 8:30-11; self-pay options",212 Box Butte Ave,18
-"Addiction Counseling and Consultation Services, Inc",Counseling,1917 Avenue A,Scottsbluff,Scotts Bluff,308-633-1390,Yes,Addiction focus,1917 Avenue A,19
-"Affinity Therapy Associates, LLC",Counseling,327 Ann St,Chadron,Dawes,308-432-6910,Yes,,327 Ann St,20
-Chadron State College Health Services,Counseling,1000 Main St,Chadron,Dawes,308-432-6232,Confirm,Campus counseling; confirm public access,1000 Main St,21
-Cirrus House,Counseling,1509 1st Ave,Scottsbluff,Scotts Bluff,308-635-1488,Confirm,Confirm whether peer-support program counts as counseling,1509 1st Ave,22
-Cirrus House,Counseling,509 W 5th St,Kimball,Kimball,308-635-1488,Confirm,Confirm whether peer-support program counts as counseling; same address as Mental Health Alliance Kimball,509 W 5th St,23
-Cirrus House,Counseling,937 8th Ave,Sidney,Cheyenne,308-635-1488,Confirm,Confirm whether peer-support program counts as counseling,937 8th Ave,24
-Community Action Partnership of Western Nebraska,Counseling,3350 10th St,Gering,Scotts Bluff,308-633-5766,Yes,Also FQHC site in facility inventory,3350 10th St,25
-CrossRoads Resources,Counseling,104 W 3rd St,Chadron,Dawes,308-432-3920,Yes,Same address as Village Therapy Resources,104 W 3rd St,26
-Destiny Counseling Services,Counseling,1023 10th Ave,Sidney,Cheyenne,308-254-0737,Yes,,1023 10th Ave,27
-DOVES Program,Counseling,803 3rd St Suite 5,Chadron,Dawes,866-953-6837,Confirm,Likely specialized (violence advocacy); confirm if counts,803 3rd St,28
-DOVES Program,Counseling,2035 10th St,Gering,Scotts Bluff,866-953-6837,Confirm,Likely specialized (violence advocacy); confirm if counts,2035 10th St,29
-DOVES Program,Counseling,113 E 5th St,Alliance,Box Butte,866-953-6837,Confirm,Likely specialized (violence advocacy); confirm if counts,113 E 5th St,30
-DOVES Program,Counseling,1103 Illinois St Suite 2,Sidney,Cheyenne,866-953-6837,Confirm,Likely specialized (violence advocacy); confirm if counts,1103 Illinois St,31
+Provider_Name,Service_Lines,Address,City,County,Phone,Sand_Canyon_Link,Distance_Calc_Use,Notes,Street_Clean,Geo_ID
+Rehabcenter Regional West,PT; OT; Speech,3911 Avenue B Suite G200,Scottsbluff,Scotts Bluff,308-630-1355,,Yes,Inpatient and outpatient; OT specialties include lymphedema and driving rehab,3911 Avenue B,1
+Monument Physical Therapy,PT,3315 10th St,Gering,Scotts Bluff,308-633-5361,,Yes,Includes pediatric,3315 10th St,2
+Bluffs Physical Therapy LLC,PT,3510 Ave B,Scottsbluff,Scotts Bluff,308-633-7878,,Yes,,3510 Ave B,3
+Synergy Rehab & Performance,PT,1930 E 20th Pl Ste 100 A,Scottsbluff,Scotts Bluff,308-208-6414,,Yes,Same building as High Plains Orthotics and Independence Rising,1930 E 20th Pl,4
+Elite Physical Therapy & Wellness,PT,214 W 27th St,Scottsbluff,Scotts Bluff,308-633-2900,,Yes,,214 W 27th St,5
+Elite Physical Therapy,PT,1270 10th St 101,Gering,Scotts Bluff,308-633-4440,,Yes,,1270 10th St 101,6
+Box Butte General Hospital,PT; OT; Speech; Counseling,2101 Box Butte Ave,Alliance,Box Butte,308-762-6660,,Yes,Critical access hospital; PT/OT/Speech via Rehab & Wellness Center; also in MH directory,2101 Box Butte Ave,7
+Alliance Physical & Occupational Therapy,PT; OT,407 Black Hills Ave,Alliance,Box Butte,308-762-6564,,Yes,,407 Black Hills Ave,8
+Chadron Hospital & Health Services,PT; OT; Hand therapy,825 Centennial Dr,Chadron,Dawes,308-432-5586,,Yes,"Inpatient, outpatient, home health; confirm PT is offered",825 Centennial Dr,9
+Crest View Care Center,PT; OT; Speech,420 Gordon Ave,Chadron,Dawes,308-432-3355,,Yes,Nursing home; confirm public outpatient access,420 Gordon Ave,10
+Sidney Regional Medical Center,PT; OT; Speech,1000 Pole Crk Xing,Sidney,Cheyenne,308-254-5825,,Yes,Same address as RHC in facility inventory,1000 Pole Crk Xing,11
+Sidney Rehabilitation & Wellness Clinic,PT,1340 10th Ave,Sidney,Cheyenne,308-254-4979,,Yes,,1340 10th Ave,12
+Robb Physical Therapy and Chiropractic,PT,1025 10th Ave Unit 101,Sidney,Cheyenne,833-313-7955,,Yes,,1025 10th Ave,13
+Hanger Clinic,Prosthetics; Orthotics,210 W 38th St,Scottsbluff,Scotts Bluff,307-222-1724,,Yes,"Mon-Fri 8-5; 307 area code, confirm local staffing",210 W 38th St,14
+Orthotic Prosthetic Solutions (OPS),Prosthetics; Orthotics,1012 W 36th St 5,Scottsbluff,Scotts Bluff,970-484-8388,,Yes,"Wed 12-4:30 only; 970 area code, confirm local presence",1012 W 36th St 5,15
+High Plains Orthotics,Prosthetics; Orthotics,1930 E 20th Pl,Scottsbluff,Scotts Bluff,308-632-4641,,Yes,"Mon-Thu 8-5, Fri 8-1",1930 E 20th Pl,4
+"Certified Prosthetics & Orthotics, LLC",Prosthetics; Orthotics,2621 5th Ave,Scottsbluff,Scotts Bluff,308-635-3700,,Yes,,2621 5th Ave,16
+Regional West Physicians Clinic-Orthopaedics,Orthopedics,2 W 42nd St Ste 120,Scottsbluff,Scotts Bluff,308-630-1717,,No,Not a prosthetics provider,2 W 42nd St,17
+CBA Speech Solutions,Speech,212 Box Butte Ave Ste B,Alliance,Box Butte,402-370-9674 ,,Yes,"Pediatric; Mon/Wed 8:30-4:30, Fri 8:30-11; self-pay options",212 Box Butte Ave,18
+"Addiction Counseling and Consultation Services, Inc",Counseling,1917 Avenue A,Scottsbluff,Scotts Bluff,308-633-1390,,Yes,Addiction focus,1917 Avenue A,19
+"Affinity Therapy Associates, LLC",Counseling,327 Ann St,Chadron,Dawes,308-432-6910,,Yes,,327 Ann St,20
+Chadron State College Health Services,Counseling,1000 Main St,Chadron,Dawes,308-432-6232,,Confirm,Campus counseling; confirm public access,1000 Main St,21
+Cirrus House,Counseling,1509 1st Ave,Scottsbluff,Scotts Bluff,308-635-1488,,Confirm,Confirm whether peer-support program counts as counseling,1509 1st Ave,22
+Cirrus House,Counseling,509 W 5th St,Kimball,Kimball,308-635-1488,,Confirm,Confirm whether peer-support program counts as counseling; same address as Mental Health Alliance Kimball,509 W 5th St,23
+Cirrus House,Counseling,937 8th Ave,Sidney,Cheyenne,308-635-1488,,Confirm,Confirm whether peer-support program counts as counseling,937 8th Ave,24
+Community Action Partnership of Western Nebraska,Counseling,3350 10th St,Gering,Scotts Bluff,308-633-5766,,Yes,Also FQHC site in facility inventory,3350 10th St,25
+CrossRoads Resources,Counseling,104 W 3rd St,Chadron,Dawes,308-432-3920,,Yes,Same address as Village Therapy Resources,104 W 3rd St,26
+Destiny Counseling Services,Counseling,1023 10th Ave,Sidney,Cheyenne,308-254-0737,,Yes,,1023 10th Ave,27
+DOVES Program,Counseling,803 3rd St Suite 5,Chadron,Dawes,866-953-6837,,Confirm,Likely specialized (violence advocacy); confirm if counts,803 3rd St,28
+DOVES Program,Counseling,2035 10th St,Gering,Scotts Bluff,866-953-6837,,Confirm,Likely specialized (violence advocacy); confirm if counts,2035 10th St,29
+DOVES Program,Counseling,113 E 5th St,Alliance,Box Butte,866-953-6837,,Confirm,Likely specialized (violence advocacy); confirm if counts,113 E 5th St,30
+DOVES Program,Counseling,1103 Illinois St Suite 2,Sidney,Cheyenne,866-953-6837,,Confirm,Likely specialized (violence advocacy); confirm if counts,1103 Illinois St,31
+Empowering Families,Counseling,615 S Beltline Hwy W Suite 2,Scottsbluff,Scotts Bluff,308-633-5091,,Confirm,Confirm services,615 S Beltline Hwy W,32
+Healthy Choices Counseling,Counseling,1821 1st Ave 2,Scottsbluff,Scotts Bluff,308-635-9888,,Yes,Same building as Midwestern Behavioral Health,1821 1st Ave 2,33
+"Human Services, Inc",Counseling,419 W 25th St,Alliance,Box Butte,308-762-7177,,Confirm,Confirm services,419 W 25th St,34
+Independence Rising,Counseling,1930 East 20th Place Suite 200D,Scottsbluff,Scotts Bluff,308-633-7025,,Confirm,Confirm services,1930 East 20th Place,35
+Independence Rising,Counseling,803 E 3rd St Suite 3,Chadron,Dawes,308-633-7025,,Confirm,Confirm services,803 E 3rd St,36
+Inner Peace Holistic Healing Center,Counseling,229 Main St,Chadron,Dawes,605-673-7822,,Confirm,605 area code; confirm local presence,229 Main St,37
+Karuna Counseling,Counseling,731 Illinois Ave,Sidney,Cheyenne,308-249-7853,,Yes,Same address as Mental Health Alliance Sidney,731 Illinois Ave,38
+Mental Health Alliance,Counseling,203 Klueffer St,Rushville,Sheridan,308-225-6572,,Yes,,203 Klueffer St,39
+Mental Health Alliance,Counseling,815 Flack Avenue,Alliance,Box Butte,308-225-6572,,Yes,,815 Flack Avenue,40
+Mental Health Alliance,Counseling,3321 Ave I,Scottsbluff,Scotts Bluff,308-225-6572,,Yes,,3321 Ave I,41
+Mental Health Alliance,Counseling,731 Illinois St,Sidney,Cheyenne,308-225-6572,,Yes,,731 Illinois St,42
+Mental Health Alliance,Counseling,509 W 5th St,Kimball,Kimball,308-225-6572,,Yes,,509 W 5th St,23
+Midwestern Behavioral Health Services,Counseling,1821 1st Ave,Scottsbluff,Scotts Bluff,308-641-8409,,Yes,,1821 1st Ave,43
+Options in Psychology,Counseling,212 Main St,Chadron,Dawes,863-899-8502,,Confirm,863 area code; confirm local presence,212 Main St,44
+Pathways to Wellness,Counseling,127 W 2nd St,Chadron,Dawes,605-646-3786,,Confirm,605 area code; confirm local presence,127 W 2nd St,45
+Pathways to Wellness,Counseling,11 Paddock St,Crawford,Dawes,605-646-3786,,Confirm,605 area code; confirm local presence; same address as Legend Buttes clinic,11 Paddock St,46
+Regional West Psychiatry and Behavioral Health,Counseling; Psychiatry,2 W 42nd St Suite 3200,Scottsbluff,Scotts Bluff,308-635-3888,,Yes,,2 W 42nd St,17
+Region 1 Behavioral Health Authority,Counseling,4110 Ave D,Scottsbluff,Scotts Bluff,308-635-3173,,Confirm,Regional authority; confirm if direct care,4110 Ave D,47
+Scottsbluff VA Outpatient Mental Health Clinic,Counseling,601 5th Ave,Scottsbluff,Scotts Bluff,308-225-5330,,Confirm,Veterans only,601 5th Ave,48
+"Seasons of Hope Counseling, LLC",Counseling,115 W 5th St,Alliance,Box Butte,308-763-9901,,Yes,,115 W 5th St,49
+Village Therapy Resources,Counseling,104 W 3rd St,Chadron,Dawes,308-430-3070,,Yes,Same address as CrossRoads Resources,104 W 3rd St,26
+Western Nebraska Behavioral Health,Counseling,307 Conrad St,Rushville,Sheridan,308-327-2026,,Yes,,307 Conrad St,50
