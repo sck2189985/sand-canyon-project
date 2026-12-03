@@ -20,8 +20,9 @@ Steps 1, 2, 3a, and 3b do not depend on each other and can run in any order, but
 | --- | --- | --- | --- |
 | 6 | `PLACES_data_cleaning_code.ipynb` | CDC PLACES file, `Panhandle_Census_Tracts.csv`, `Panhandle_Final_Project_Data.csv` | `Panhandle_PLACES_Need_Long.csv`, `Panhandle_PLACES_Tract_Summary.csv` |
 | 7 | `Provider_geocoding_code.ipynb` | Provider table pasted into Cell 1 | `Panhandle_Service_Providers_Pre_Geocode.csv`, `Provider_Geocoder_Upload.csv`, then `Panhandle_Service_Providers.csv` |
-| 8 | `Service_line_distance_code.ipynb` | `Panhandle_Final_Project_Data.csv`, `Panhandle_All_Facilities.csv`, `Panhandle_Service_Providers.csv`, block shapefile | `Panhandle_Service_Line_Access_Summary.csv`, `Panhandle_Service_Line_Tract_Access.csv` |
+| 8 | `Service_line_distance_code.ipynb` | `Panhandle_Final_Project_Data.csv`, `Panhandle_All_Facilities.csv`, `Panhandle_Service_Providers.csv`, block shapefile | `Panhandle_Service_Line_Access_Summary.csv`, `Panhandle_Service_Line_Tract_Access.csv`, `Panhandle_Study_Blocks.csv` |
 | 9 | `Need_weighted_access_code.ipynb` | Outputs of steps 6 and 8 | `Panhandle_Need_Weighted_Access.csv`, `Panhandle_Need_Weighted_Access_Tracts.csv` |
+| 10 | `Monte_carlo_simulation_code.ipynb` | `Panhandle_Study_Blocks.csv`, `Panhandle_All_Facilities.csv`, `Panhandle_Service_Providers.csv`, `Panhandle_Final_Project_Data.csv`, `Panhandle_PLACES_Need_Long.csv`, `Panhandle_PLACES_Tract_Summary.csv` | `Panhandle_Simulation_Summary.csv`, `Panhandle_Simulation_Reach_By_Radius.csv`, `Panhandle_Simulation_Draws.csv` |
 
 Steps 6 and 7 do not depend on each other.
 
