@@ -1,0 +1,4 @@
+Scenario,Median_People_30,People_30_P05,People_30_P95,Median_Cases_30,Median_People_Any,No_Alternative_Pct
+Low spillover,11598.0,2180.0,12374.0,2446.6980843510723,70325.0,8.3
+Baseline spillover,11532.0,2135.0,11633.0,2342.971579169402,27532.0,2.9000000000000004
+High spillover,2180.0,2130.0,11598.0,499.45498666739854,11420.0,0.2
