@@ -1,0 +1,182 @@
+metadata:
+  model_name: "Nebraska Panhandle Community Needs Framework"
+  version: "1.0"
+  weight_type: "expert-informed"
+  last_updated: "2026-11-18"
+
+##############################################################################
+# DOMAIN SCORES
+##############################################################################
+
+domains:
+
+  economic_hardship:
+
+    POP_INCOMPOV_pct_z: 0.30
+    HH_SNAP_pct_z: 0.20
+    POP_UNEMPLY_pct_z: 0.20
+    POP_UNINSUR_pct_z: 0.15
+    POP_EDUC_NOHS_pct_z: 0.15
+
+  behavioral_health_burden:
+
+    p.Depression among adults_z: 0.30
+    p.Frequent mental distress among adults_z: 0.25
+    p.Loneliness among adults_z: 0.15
+    p.Lack of social and emotional support among adults_z: 0.15
+    p.Binge drinking among adults_z: 0.15
+
+  physical_health_burden:
+
+    p.Diagnosed diabetes among adults_z: 0.30
+    p.High blood pressure among adults_z: 0.20
+    p.Chronic obstructive pulmonary disease among adults_z: 0.20
+    p.Frequent physical distress among adults_z: 0.15
+    p.Fair or poor self-rated health status among adults_z: 0.15
+
+  social_needs:
+
+    p.Food insecurity in the past 12 months among adults_z: 0.40
+    p.Housing insecurity in the past 12 months among adults_z: 0.30
+    p.Lack of reliable transportation in the past 12 months among adults_z: 0.30
+
+##############################################################################
+# COMMUNITY INDICES
+##############################################################################
+
+community_indices:
+
+  current_need:
+
+    economic_hardship: 0.35
+    behavioral_health_burden: 0.25
+    physical_health_burden: 0.25
+    social_needs: 0.15
+
+  future_risk:
+
+    aging_pressure: 0.25
+    income_risk_z: 0.20
+    education_risk_z: 0.15
+
+    school_funding_risk_z: 0.15
+    social_association_risk_z: 0.15
+    provider_shortage_z: 0.10
+
+  capacity:
+
+    Primary_Care_Physicians_per_1000_z: 0.40
+    Mental_Health_Provider_per_1000_z: 0.30
+    Food_Environment_Index_z: 0.20
+    Social_Association_Rate_z: 0.10
+
+##############################################################################
+# SERVICE LINES
+##############################################################################
+
+service_lines:
+
+  counseling_mental_health:
+
+    p.Depression among adults_z: 0.30
+    p.Frequent mental distress among adults_z: 0.25
+    p.Loneliness among adults_z: 0.15
+    p.Lack of social and emotional support among adults_z: 0.15
+
+    p.Binge drinking among adults_z: 0.10
+
+    mental_health_provider_shortage: 0.05
+
+  pt_ot:
+
+    p.Mobility disability among adults_z: 0.40
+    p.Frequent physical distress among adults_z: 0.25
+    p.Any disability among adults_z: 0.20
+    POP_65PLUS_pct_z: 0.15
+
+  dme:
+
+    p.Mobility disability among adults_z: 0.25
+    p.Self-care disability among adults_z: 0.20
+    p.Independent living disability among adults_z: 0.20
+    p.Any disability among adults_z: 0.20
+    p.Diagnosed diabetes among adults_z: 0.15
+
+  food_assistance:
+
+    POP_INCOMPOV_pct_z: 0.25
+    HH_SNAP_pct_z: 0.25
+    p.Food insecurity in the past 12 months among adults_z: 0.20
+    POP_UNEMPLY_pct_z: 0.15
+    food_environment_risk_z: 0.15
+
+  transportation_services:
+
+    p.Lack of reliable transportation in the past 12 months among adults_z: 0.35
+    TOTPOP_DISABLED_pct_z: 0.25
+    POP_65PLUS_pct_z: 0.25
+    HH_LIVEALONE_TOTAL_pct_z: 0.15
+
+  senior_services:
+
+    POP_65PLUS_pct_z: 0.30
+    POP_DISABLED_65PLUS_pct_z: 0.25
+    HH_LIVEALONE_TOTAL_pct_z: 0.20
+    OLD_AGE_DEPENDENCY_RATIO_est_z: 0.15
+    p.Independent living disability among adults_z: 0.10
+
+  telehealth:
+
+    internet_access_risk_z: 0.30
+    computer_access_risk_z: 0.25
+    p.Lack of reliable transportation in the past 12 months among adults_z: 0.20
+    mental_health_provider_shortage: 0.15
+    primary_care_provider_shortage: 0.10
+
+##############################################################################
+# FORECASTING VARIABLES
+##############################################################################
+
+forecasting:
+
+  synthetic_population_seed_variables:
+
+    - age
+    - income
+    - education
+    - disability
+    - insurance
+    - employment
+    - household_type
+
+  population_transitions:
+
+    age_progression: true
+    disability_progression: true
+    income_variation: true
+    unemployment_variation: true
+
+##############################################################################
+# MONTE CARLO
+##############################################################################
+
+simulation:
+
+  iterations: 10000
+
+  uncertainty:
+
+    income_sd_pct: 0.05
+    poverty_sd_pct: 0.03
+    unemployment_sd_pct: 0.03
+    provider_supply_sd_pct: 0.05
+
+##############################################################################
+# VALIDATION DATASETS
+##############################################################################
+
+validation:
+
+  use_svi: true
+  use_county_rankings_for_validation: true
+  compare_to_real_service_utilization: true
