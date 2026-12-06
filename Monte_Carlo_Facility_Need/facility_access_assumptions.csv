@@ -1,0 +1,16 @@
+Parameter,Value
+Monte Carlo draws per service and provider roster,10000
+Worker processes,8
+Random seed,42
+Distance thresholds (straight-line miles),"15.0, 30.0, 50.0"
+Yes provider availability probability,0.9
+Confirm provider availability probability,0.5
+Hand-therapy OT spillover triangular distribution,"(0.0, 0.25, 0.6)"
+Child speech prevalence triangular distribution,"(0.05, 0.072, 0.077)"
+Children 3-17 approximation from under-18 population,0.8333333333333334
+Population source,2020 Census blocks
+Condition prevalence source,2023 CDC PLACES; national assumption for speech
+Block allocation of tract need,Proportional to 2020 block total population
+Health-need uncertainty,Independent tract normal draws; standard errors approximated from PLACES 95% case limits
+Primary provider roster,Exact geocodes with Needs_Review false
+Provider roster sensitivity,"All eligible Yes/Confirm records, including reviewed geocodes"

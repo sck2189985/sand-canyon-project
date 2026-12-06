@@ -1,0 +1,10 @@
+Provider_Name,Service_Lines,Address,City,County,Phone,Sand_Canyon_Link,Distance_Calc_Use,Notes,Street_Clean,Match_Type,Matched_Address,Longitude,Latitude,Tract_GEOID,Needs_Review
+Elite Physical Therapy,PT,1270 10th St 101,Gering,Scotts Bluff,308-633-4440,,Yes,,1270 10th St 101,Manual,,-103.660198621106,41.82116352239,,True
+Sidney Regional Medical Center,PT; OT; Speech,1000 Pole Crk Xing,Sidney,Cheyenne,308-254-5825,,Yes,Same address as RHC in facility inventory,1000 Pole Crk Xing,Manual,,-102.95194767,41.13607731,,True
+Orthotic Prosthetic Solutions (OPS),Prosthetics; Orthotics,1012 W 36th St 5,Scottsbluff,Scotts Bluff,970-484-8388,,Yes,"Wed 12-4:30 only; 970 area code, confirm local presence",1012 W 36th St 5,Manual,,-103.677085105343,41.882261020781,,True
+DOVES Program,Counseling,803 3rd St Suite 5,Chadron,Dawes,866-953-6837,,Confirm,Likely specialized (violence advocacy); confirm if counts,803 3rd St,Manual,,-102.990905881875,42.828457450507,,True
+Empowering Families,Counseling,615 S Beltline Hwy W Suite 2,Scottsbluff,Scotts Bluff,308-633-5091,,Confirm,Confirm services,615 S Beltline Hwy W,Manual,,-103.65434506368,41.852862306766,,True
+Healthy Choices Counseling,Counseling,1821 1st Ave 2,Scottsbluff,Scotts Bluff,308-635-9888,,Yes,Same building as Midwestern Behavioral Health,1821 1st Ave 2,Manual,,-103.661244070127,41.864487166594,,True
+Karuna Counseling,Counseling,731 Illinois Ave,Sidney,Cheyenne,308-249-7853,,Yes,Same address as Mental Health Alliance Sidney,731 Illinois Ave,Manual,,-102.973607314778,41.144823660968,,True
+Mental Health Alliance,Counseling,731 Illinois St,Sidney,Cheyenne,308-225-6572,,Yes,,731 Illinois St,Non_Exact,"731 ILLINOIS ST, SIDNEY, NE, 69162",-102.973607314778,41.144823660968,31033955000.0,True
+Midwestern Behavioral Health Services,Counseling,1821 1st Ave,Scottsbluff,Scotts Bluff,308-641-8409,,Yes,,1821 1st Ave,Non_Exact,"1821 1ST AVE, SCOTTSBLUFF, NE, 69361",-103.661244070127,41.864487166594,31157953500.0,True

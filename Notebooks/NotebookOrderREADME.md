@@ -22,7 +22,9 @@ Steps 1, 2, 3a, and 3b do not depend on each other and can run in any order, but
 | 7 | `Provider_geocoding_code.ipynb` | Provider table pasted into Cell 1 | `Panhandle_Service_Providers_Pre_Geocode.csv`, `Provider_Geocoder_Upload.csv`, then `Panhandle_Service_Providers.csv` |
 | 8 | `Service_line_distance_code.ipynb` | `Panhandle_Final_Project_Data.csv`, `Panhandle_All_Facilities.csv`, `Panhandle_Service_Providers.csv`, block shapefile | `Panhandle_Service_Line_Access_Summary.csv`, `Panhandle_Service_Line_Tract_Access.csv`, `Panhandle_Study_Blocks.csv` |
 | 9 | `Need_weighted_access_code.ipynb` | Outputs of steps 6 and 8 | `Panhandle_Need_Weighted_Access.csv`, `Panhandle_Need_Weighted_Access_Tracts.csv` |
-| 10 | `Monte_carlo_simulation_code.ipynb` | `Panhandle_Study_Blocks.csv`, `Panhandle_All_Facilities.csv`, `Panhandle_Service_Providers.csv`, `Panhandle_Final_Project_Data.csv`, `Panhandle_PLACES_Need_Long.csv`, `Panhandle_PLACES_Tract_Summary.csv` | `Panhandle_Simulation_Summary.csv`, `Panhandle_Simulation_Reach_By_Radius.csv`, `Panhandle_Simulation_Draws.csv` |
+| 10 | `facility_access_monte_carlo.py` (run from repository root; optional `--workers N`) | `Panhandle_Study_Blocks.csv`, `Panhandle_All_Facilities.csv`, `Panhandle_Service_Providers.csv`, `Panhandle_Final_Project_Data.csv`, `Panhandle_PLACES_Need_Long.csv`, `Panhandle_PLACES_Tract_Summary.csv`, tract shapefile | `Monte_Carlo_Facility_Need/` draw and tract summaries, poster charts, and tract access-gap maps |
+
+`Monte_carlo_simulation_revised.ipynb` contains the previous geographic-reach sensitivity analysis. The new script is the paired with/without Sand Canyon analysis for tract-level unmet-need-proxy maps. Read the output caveats in the root README before interpreting these maps as healthcare need.
 
 Steps 6 and 7 do not depend on each other.
 

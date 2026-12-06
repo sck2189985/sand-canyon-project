@@ -22,6 +22,7 @@ The following notebooks and script contain the main analytical work:
 - [`ACS_data_cleaning_code.ipynb`](ACS_data_cleaning_code.ipynb): ACS data preparation and Community Need Index construction.
 - [`Distance_calc_code.ipynb`](Distance_calc_code.ipynb): Geographic accessibility analysis, facility distance calculations, census block analysis, and population-weighted accessibility measures.
 - [`SandCanyonMC.py`](SandCanyonMC.py): Preliminary Monte Carlo simulation framework.
+- [`facility_access_monte_carlo.py`](facility_access_monte_carlo.py): Paired Monte Carlo comparison of modeled access gaps with and without Sand Canyon.
 
 Additional descriptive statistics and statistical uncertainty estimates are available in the `PUMS stats files` folder.
 
@@ -160,7 +161,13 @@ The ADI, CDC PLACES, SVI, County Health Rankings, and FARA datasets are suppleme
   - Contains preliminary documentation and preparation notes for the Social Vulnerability Index data.
 
 - `SandCanyonMC.py`
-  - Contains the developing Monte Carlo simulation framework for examining potential changes in modeled accessibility under alternative facility-availability scenarios.
+  - Older prototype; it is not used by the current paired simulation workflow.
+
+- `facility_access_monte_carlo.py`
+  - Runs paired Monte Carlo scenarios with and without Sand Canyon, summarizes service-specific population and health-need-proxy access gaps, and generates tract maps and poster charts.
+
+- `requirements-facility-access.txt`
+  - Python dependencies for the paired Monte Carlo script and its map outputs.
 
 - `UDS_data_cleaning_code.ipynb`
   - Filters HRSA health center service delivery and look-alike site records to the study area.
@@ -244,11 +251,13 @@ Successive-difference replication (SDR) is also used to estimate statistical unc
 
 ### Monte Carlo Simulation
 
-The Monte Carlo script contains functions for loading tract data, applying distance-decay relationships and random shocks, repeating simulations, and summarizing simulation results.
+Install the script dependencies with `python -m pip install -r requirements-facility-access.txt`, then run `python facility_access_monte_carlo.py` from the repository root after the service provider, block, PLACES, and integrated tract datasets have been prepared. The script uses settings under `simulation.facility_access` in `weights.yaml` and writes paired draw-level and tract-level outputs and poster figures to `Monte_Carlo_Facility_Need`. Independent service/provider-roster simulations run in parallel by default, using available CPUs up to the number of tasks (currently 12). Use `--workers 1` for sequential execution or `--workers N` to choose a process count.
 
-The simulation framework is being developed to examine potential changes in modeled healthcare accessibility under alternative facility-availability scenarios.
+The primary provider roster uses records with exact geocodes that are not flagged for review; this verifies coordinates, not clinical services or provider operating status. A second roster includes all eligible `Yes` and `Confirm` records to show sensitivity to geocode and review status. Alternative-provider availability, hand-therapy spillover, and childhood speech prevalence follow the assumptions in `weights.yaml`. The before/after scenarios use the same provider and health-need draw, isolating the modeled contribution of adding Sand Canyon.
 
-Integration with the current geographic distance data, population information, and Community Need Index is ongoing.
+`facility_access_summary.csv` reports the number of residents and estimated condition-proxy cases newly brought within 15, 30, or 50 straight-line miles, plus distance reduction among residents for whom Sand Canyon is nearer than an available alternative. `facility_access_tract_summary.csv` and the poster maps show estimated health-condition proxy cases remaining beyond 30 straight-line miles before and after adding Sand Canyon, by census tract. Tract-level need is allocated to blocks in proportion to 2020 total population; this does not represent individual diagnoses or age-specific block distributions. Need estimates are based on 2023 CDC PLACES, while the block-level population allocation uses 2020 Census counts. Speech estimates use a national prevalence assumption. Results do not model capacity, insurance, actual driving time, patient choice, or utilization. Simulation percentiles describe uncertainty under these assumptions and are not confidence intervals for patient outcomes.
+
+The older `SandCanyonMC.py` prototype is not used by this workflow. The revised notebook remains a separate exploratory analysis with additional sensitivity figures; use the script above for the paired tract-level poster outputs.
 
 ## Data Workflow
 
@@ -305,6 +314,8 @@ Excel file operations also require an appropriate Excel engine, such as `openpyx
 
 No separate dependency or environment file is currently included in the repository. Required packages should be installed in the Python environment used to run the notebooks.
 
+The paired facility-access simulation has a dedicated dependency list in `requirements-facility-access.txt`; the repository still has no project-wide environment specification.
+
 The components of each TIGER/Line shapefile should remain together in their original folders.
 
 ## Current Project Status
@@ -318,6 +329,6 @@ The repository currently contains:
 - Tract-level geographic accessibility calculations.
 - Integrated community need, accessibility, and HPSA data.
 - Preliminary census block-level and population-weighted accessibility analysis.
-- A developing Monte Carlo simulation framework.
+- A paired Monte Carlo accessibility comparison and tract-level poster visualizations.
 
-Further integration, validation, and interpretation of the analytical results are ongoing.
+External validation against observed utilization, service capacity, travel times, and unmet demand remains future work; the Monte Carlo estimates are modeled geographic access proxies.
