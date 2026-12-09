@@ -231,23 +231,22 @@ The folder also contains the cleaned DP02, DP03, DP05, primary care HPSA, and me
 
 The current integrated project dataset contains 27 observations and 23 variables.
 
-The Community Index and synthetic-forecast workflow described below is a separate, newer model; its `current_need` score should not be confused with the five-indicator index in `Panhandle_Community_Need_Index.csv`.
+The earlier `Panhandle_Community_Need_Index.csv` is a separate product from the `current_need` score in the newer synthetic-forecast workflow described below; the two use different indicators and weighting methods.
 
 ## Analytical Methodology
 
-### Community Need Index
+### Community Need Index (`current_need`)
 
-The Community Need Index is constructed using five ACS indicators:
+In `CommunityIndex_Synthpop_Forecast.ipynb`, the tract-level `current_need` composite is built from four weighted domains. The indicator weights below are applied within each domain; the domain weights are then applied to form `current_need`:
 
-- Poverty rate
-- Uninsured rate
-- Percentage of the population aged 65 years and older
-- Disability rate
-- SNAP participation rate
+| Domain | Indicators and within-domain weights | Domain weight |
+| --- | --- | ---: |
+| Economic hardship | Poverty (30%), SNAP participation (20%), unemployment (20%), uninsured population (15%), and population without a high school diploma (15%) | 35% |
+| Behavioral-health burden | Adult depression (30%), frequent mental distress (25%), loneliness (15%), lack of social/emotional support (15%), and binge drinking (15%) | 25% |
+| Physical-health burden | Adult diagnosed diabetes (30%), high blood pressure (20%), COPD (20%), frequent physical distress (15%), and fair/poor self-rated health (15%) | 25% |
+| Social needs | Adult food insecurity (40%), housing insecurity (30%), and lack of reliable transportation (30%) | 15% |
 
-Each indicator is standardized using a z-score. The standardized indicators are then averaged using equal weights to construct the composite Community Need Index.
-
-Higher index values indicate greater relative socioeconomic and healthcare-related need among the study tracts. The index is a relative measure of community need rather than a direct measure of observed healthcare demand.
+The ACS and PLACES input indicators are converted to z-scores across the tracts in the input master (27 Panhandle tracts in the current file). Higher values are oriented to indicate greater hardship or burden. Higher `current_need` therefore means greater relative need compared with those tracts; it is a standardized composite, not a population count, percentage, or direct measure of observed healthcare demand. Its reference group matters, so scores may change if a different set of tracts is loaded. The scoring code does not renormalize when a weighted input is missing: the affected domain or composite remains missing, and its `*_available_weight` field indicates input coverage.
 
 ### CommunityIndex_Synthpop_Forecast Workflow
 
@@ -281,9 +280,29 @@ The notebook also has an earlier ACS import cell that reads timestamp-named copi
 
 #### Scores and interpretation
 
-The model's `current_need` score combines economic hardship (35%), behavioral-health burden (25%), physical-health burden (25%), and social needs (15%). Its `capacity` score combines primary-care providers per 1,000 (40%), mental-health providers per 1,000 (30%), food environment (20%), and social-association rate (10%). `service_gap = current_need - capacity`: a positive value means the need score exceeds the capacity score; it is not a count of people without services. `future_risk` is a separate index and is not included in this gap calculation. The full component weights are in `weights.yaml`.
+`capacity` is the weighted composite of four County Health Rankings (CHR) measures. The provider ratios are expressed as providers per 1,000 residents, and the CHR z-score directions are adjusted so higher values indicate more capacity:
 
-The score-building code currently standardizes ACS/PLACES indicators over the 27 tracts loaded in its input master, while using CHR z-scores standardized across Nebraska. The notebook flags the reference-group and indicator-direction choices for review. Until these inputs are standardized to a deliberate, consistent comparison population and their directions are verified, treat the results as exploratory, not validated rankings. A composite score is not a percentage or service count; check its `*_available_weight` diagnostic, because a score with a missing positive-weight input is left missing rather than reweighted. County-level capacity inputs are shared by tracts in the same county.
+| Capacity input | Weight |
+| --- | ---: |
+| Primary-care physicians per 1,000 residents | 40% |
+| Mental-health providers per 1,000 residents | 30% |
+| Food Environment Index | 20% |
+| Social Association Rate | 10% |
+
+`future_risk` is a separate weighted composite, not part of `service_gap`. Its inputs are oriented so higher values indicate greater future risk:
+
+| Future-risk input | Direction | Weight |
+| --- | --- | ---: |
+| Population aged 65 and older | Higher share means higher risk | 25% |
+| Median household income | Lower income means higher risk | 20% |
+| Population without a high school diploma | Higher share means higher risk | 15% |
+| School Funding Adequacy | Lower adequacy means higher risk | 15% |
+| Social Association Rate | Lower rate means higher risk | 15% |
+| Primary-care physicians per 1,000 residents | Lower provider density means higher risk | 10% |
+
+`service_gap = current_need - capacity`. A positive value means the need composite exceeds the capacity composite; a negative value means capacity is higher on these score scales. It is not a count of people without services or a measured volume of unmet demand.
+
+The score-building code standardizes ACS/PLACES indicators over the 27 tracts loaded in its input master, while the CHR z-scores used for capacity and some future-risk inputs are standardized across Nebraska. County-level CHR values are shared by tracts in the same county. Because `current_need` and `capacity` use different reference populations, interpret their difference as an exploratory index contrast, not a calibrated unit-for-unit measure of unmet need or a validated ranking. The scores are not percentages or service counts. Check each score's `*_available_weight` diagnostic: if any positively weighted input is missing, the score is left missing rather than reweighted. Full definitions and weights are in `weights.yaml`.
 
 #### Outputs
 
