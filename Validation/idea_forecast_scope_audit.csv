@@ -1,0 +1,2 @@
+idea_geography,forecast_geography,idea_county_level_available,county_validation_allowed,note
+state,county,False,False,State IDEA totals are context only; do not compare them as county observations.

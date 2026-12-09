@@ -76,6 +76,7 @@ The ADI, CDC PLACES, SVI, County Health Rankings, and FARA datasets are suppleme
 
 - `ACS Raw Data`
   - Raw ACS aggregate data, NHGIS extracts, and supporting documentation.
+  - `ACS Nebraska Full` contains the Nebraska-wide 2024 ACS five-year tract tables used to build the state reference dataset.
 
 - `ADI Raw Data`
   - Area Deprivation Index data and supporting documentation.
@@ -118,6 +119,18 @@ The ADI, CDC PLACES, SVI, County Health Rankings, and FARA datasets are suppleme
 - `PUMS stats files`
   - Summary statistics, weighted person-variable distributions, successive-difference replication (SDR) tables for uncertainty estimates, and missingness summaries.
 
+- `Forecasts`
+  - Baseline service-need estimates, synthetic-population calibration diagnostics, simulation draws, and tract/county/Panhandle forecast summaries.
+
+- `Scores`
+  - Tract-level weighted domain, community-need, future-risk, capacity, and service-gap scores used by the forecast model.
+
+- `visualizations`
+  - PNG charts and the tract service-gap map generated from saved score and forecast CSVs.
+
+- `Zscores`
+  - County Health Rankings z-scores and derived county scores. Panhandle files are filtered from Nebraska-standardized data, not separately standardized to the Panhandle.
+
 - `tl_2025_31_tract (1)`
   - Nebraska census tract TIGER/Line shapefile and supporting geographic files.
 
@@ -157,6 +170,15 @@ The ADI, CDC PLACES, SVI, County Health Rankings, and FARA datasets are suppleme
 - `PUMS_housing_data_stats.ipynb`
   - Loads final housing data and examines data structure, descriptive statistics, missingness, and housing weights.
 
+- `CommunityIndex_Synthpop_Forecast.ipynb`
+  - Builds tract scores from ACS/PLACES and County Health Rankings data, calibrates a synthetic population using cleaned PUMS data, and estimates baseline and 3-to-60-month service-need proxies.
+
+- `need_model_visualizations.py`
+  - Reads saved score and forecast outputs and writes explanatory charts and a tract map to `visualizations/`.
+
+- `weights.yaml`
+  - Expert-informed weights and model settings for domain scores, community indices, and service lines.
+
 - `SVI_data_cleaning.ipynb`
   - Contains preliminary documentation and preparation notes for the Social Vulnerability Index data.
 
@@ -190,9 +212,26 @@ The following datasets are located in the `Agg Data FINAL` folder:
 | `Panhandle_Need_and_Access.csv` | Combined community need and geographic accessibility measures |
 | `Panhandle_Final_Project_Data.csv` | Integrated tract-level dataset containing community need, geographic accessibility, and HPSA indicators |
 
+### Master data frames
+
+The folder also contains intermediate master tables used by the separate `CommunityIndex_Synthpop_Forecast.ipynb` workflow. “Nebraska” files cover the statewide source population; “Panhandle” files are tract-level products for the 27 study tracts. Any sizes noted below describe the current files and may change when data are refreshed.
+
+| File | Description |
+| --- | --- |
+| `master_acs_df_ne.csv` | Wide ACS master for 553 Nebraska census tracts, used as the statewide source for ACS preparation. |
+| `acs_long_ne.csv` | Long-form version of Nebraska ACS measures, with one row per geography and measure (about 1.57 million rows currently). |
+| `master_acs_df.csv` | ACS-only master for the 27 Panhandle study tracts. |
+| `master_acs_df_panhandle.csv` | Alternate ACS-only export for the 27 study tracts, produced during notebook preparation. |
+| `master_places_acs_df.csv` | Merged ACS/PLACES master for the 27 study tracts, read by the final score-building section. This file is not currently written by the notebook's preparation cells. |
+| `master_places_acs_df_panhandle.csv` | Merged ACS/PLACES master for the 27 study tracts, written by the notebook's preparation cells; it is not the filename currently read by the final score-building section. |
+| `master_chr_df_ne.csv` | Nebraska County Health Rankings master with county and statewide records; the final score-building section uses this file. |
+| `master_chr_df.csv` | Unsuffixed copy of the CHR master; its current contents match `master_chr_df_ne.csv`. |
+
 The folder also contains the cleaned DP02, DP03, DP05, primary care HPSA, and mental health HPSA reference workbooks.
 
 The current integrated project dataset contains 27 observations and 23 variables.
+
+The Community Index and synthetic-forecast workflow described below is a separate, newer model; its `current_need` score should not be confused with the five-indicator index in `Panhandle_Community_Need_Index.csv`.
 
 ## Analytical Methodology
 
@@ -209,6 +248,57 @@ The Community Need Index is constructed using five ACS indicators:
 Each indicator is standardized using a z-score. The standardized indicators are then averaged using equal weights to construct the composite Community Need Index.
 
 Higher index values indicate greater relative socioeconomic and healthcare-related need among the study tracts. The index is a relative measure of community need rather than a direct measure of observed healthcare demand.
+
+### CommunityIndex_Synthpop_Forecast Workflow
+
+The notebook `CommunityIndex_Synthpop_Forecast.ipynb` prepares ACS/PLACES and County Health Rankings inputs, builds tract-level scores, calibrates a synthetic population, and generates baseline and forecast service-need estimates. Run its preparation, scoring, and forecast sections in order from the repository root.
+
+#### Inputs
+
+| Input | Use |
+| --- | --- |
+| `CDC Places Raw Data/PLACES__Local_Data_for_Better_Health,_Census_Tract_Data,_2025_release_20261118.csv` | Tract-level PLACES measures joined to ACS data. |
+| The 2024 ACS five-year tract tables in `ACS Raw Data/ACS Nebraska Full/`: `DP02`, `DP03`, `DP04`, `DP05`, `B01001`, `B17001`, `B18101`, `B19013`, `S0101`, `S1501`, `S1701`, `S1810`, `S1901`, `S2201`, and `S2701` | Demographic, economic, housing, disability, and population estimates used to build indicators and tract calibration margins. |
+| `County Health Rankings Raw Data/2025 County Health Rankings Nebraska Data - v3.xlsx` | County measures; the notebook reads the Select Measure Data, Additional Measure Data, and Health Groups sheets. |
+| `weights.yaml` | Weights for domains, current need, future risk, capacity, and service lines. |
+| `PUMS Data FINAL/PUMS_person_cleaned_data_FINAL.csv` and `PUMS Data FINAL/PUMS_housing_cleaned_data_FINAL.csv` | Cleaned PUMS donor records and household data used to calibrate the synthetic population. The model filters person records to Nebraska PUMA 0100 (numeric code 100), which extends beyond the 11 study counties and is not a tract-level sample. |
+| `Agg Data FINAL/master_places_acs_df.csv`, `Agg Data FINAL/master_chr_df_ne.csv`, and `Zscores/chr_zscore_ne.csv` | Prepared tract, county, and Nebraska-standardized CHR data read by the final score-building section. The notebook creates the latter two; it does not currently create `master_places_acs_df.csv`. |
+| `Scores/tract_scores.csv` | Tract scores passed from the scoring section into the forecast model. |
+| `tl_2025_31_tract (1)/tl_2025_31_tract.shp` and matching `.dbf`, `.shx`, and `.prj` files | Tract geometries used to draw the service-gap map. |
+
+Earlier notebook cells also create these intermediate files:
+
+- `ACS cleaned data/DP02.csv`, `DP03.csv`, `DP04.csv`, `DP05.csv`, `B01001.csv`, `B17001.csv`, `B18101.csv`, `B19013.csv`, `S0101.csv`, `S1501.csv`, `S1701.csv`, `S1801.csv`, `S1901.csv`, `S2201.csv`, and `S2701.csv`: cleaned ACS estimate tables.
+- Root-level `geoid_column_names.csv`: tract-name to GEOID lookup.
+- `Agg Data FINAL/CDC_Places_NE_Dataset.csv`, `master_acs_df.csv`, `master_acs_df_ne.csv`, `acs_long_ne.csv`, `master_acs_df_panhandle.csv`, and `master_places_acs_df_panhandle.csv`: filtered or merged PLACES/ACS preparation products.
+- `Agg Data FINAL/master_chr_df_ne.csv`: merged Nebraska County Health Rankings measures.
+- `County Health Rankings Raw Data/2025 CHR Select Measure Data Sheet.csv`, `2025 CHR Additional Measure Data Sheet.csv`, and `2025 CHR Health Groups Data Sheet.csv`: sheets extracted from the source CHR workbook.
+- `Zscores/chr_zscore_ne.csv`, `chr_domainscore_ne.csv`, `chr_weighted_scores.csv`, `chr_zscore_panhandle.csv`, `chr_domainscore_panhandle.csv`, and `chr_weighted_scores_panhandle.csv`: county z-scores and derived CHR domain/weighted summaries. Panhandle files are filtered subsets of Nebraska-standardized scores, not new Panhandle standardizations.
+
+**Pipeline dependency to resolve:** the score-building section reads `Agg Data FINAL/master_places_acs_df.csv`, but the preparation cells in this notebook write `master_places_acs_df_panhandle.csv` rather than `master_places_acs_df.csv`. The current run therefore depends on `master_places_acs_df.csv` already existing from another preparation step or workflow. Make that dependency explicit (or update the score input path) before claiming that a clean run of this notebook alone recreates every input. Some cells also spell folder names as `Agg Data Final` and `ACS Cleaned Data`, while the repository uses `Agg Data FINAL` and `ACS cleaned data`; this works on Windows but can create missing-path or duplicate-folder problems on case-sensitive systems.
+
+The notebook also has an earlier ACS import cell that reads timestamp-named copies of those ACS table exports directly from `ACS Raw Data/`; later corrected cells read the `*-Data.csv` versions under `ACS Raw Data/ACS Nebraska Full/`. Both sets are inputs if all notebook cells are run from the beginning.
+
+#### Scores and interpretation
+
+The model's `current_need` score combines economic hardship (35%), behavioral-health burden (25%), physical-health burden (25%), and social needs (15%). Its `capacity` score combines primary-care providers per 1,000 (40%), mental-health providers per 1,000 (30%), food environment (20%), and social-association rate (10%). `service_gap = current_need - capacity`: a positive value means the need score exceeds the capacity score; it is not a count of people without services. `future_risk` is a separate index and is not included in this gap calculation. The full component weights are in `weights.yaml`.
+
+The score-building code currently standardizes ACS/PLACES indicators over the 27 tracts loaded in its input master, while using CHR z-scores standardized across Nebraska. The notebook flags the reference-group and indicator-direction choices for review. Until these inputs are standardized to a deliberate, consistent comparison population and their directions are verified, treat the results as exploratory, not validated rankings. A composite score is not a percentage or service count; check its `*_available_weight` diagnostic, because a score with a missing positive-weight input is left missing rather than reweighted. County-level capacity inputs are shared by tracts in the same county.
+
+#### Outputs
+
+| Output | Contents |
+| --- | --- |
+| `Scores/tract_scores.csv` | Tract identifiers, source indicators, domain and community scores, available-weight diagnostics, and service gap. |
+| `Forecasts/synthetic_population_diagnostics.csv` | Tract calibration targets, achieved margins, absolute errors, and optimizer status; the model stops if calibration fails its configured tolerance. |
+| `Forecasts/baseline_service_estimates.csv` | Baseline expected-person estimates by tract, service, and age group, including parent-population and derived-service rows. |
+| `Forecasts/tract_forecast_draws.csv` | Simulation draws by tract, service, age group, and forecast horizon. This file can be very large and is deleted/rebuilt when the forecast cell runs. |
+| `Forecasts/tract_forecast_summary.csv` | Tract-level means, medians, 5th percentiles, and 95th percentiles by service, age group, and horizon. |
+| `Forecasts/county_and_region_forecast_summary.csv` | Corresponding county and Panhandle (`identifier = panhandle`) forecast summaries. Percentiles are age-group-specific and should not be summed across age groups. |
+| `historical_service_counts.csv` | Blank county/service template for entering observed counts before optional validation. The validation code is currently commented out because historical counts are not yet supplied. |
+| `visualizations/01_*.png` through `visualizations/10_*.png` | Need/capacity plot and map, tract gap ranking, score heatmap, baseline service and child-age charts, county heatmap, and forecast/uncertainty charts. Generated by `need_model_visualizations.py` from the saved CSVs. |
+
+The forecast uses 1,000 simulations at 3-month intervals from 3 to 60 months. These are model-based service-need proxies, not observed utilization, diagnoses, available provider capacity, or validated future demand. Review calibration diagnostics and any `No donor exposure` or low-child-exposure messages, especially when interpreting child estimates. `Forecasts/synthetic_person_weights.csv` may exist from another or earlier workflow, but the current notebook source does not read or write it; verify its provenance before treating it as a current output.
 
 ### Geographic Accessibility Analysis
 
@@ -305,12 +395,14 @@ Python packages used by the notebooks and scripts include:
 
 - `pandas`
 - `numpy`
+- `scipy` (used by the synthetic-population calibration and forecast model)
+- `PyYAML` (imported as `yaml` to read `weights.yaml`)
 - `python-dateutil`
 - `matplotlib`
 - `pyshp` (imported as `shapefile`)
 - `IPython`
 
-Excel file operations also require an appropriate Excel engine, such as `openpyxl`.
+Notebook execution also requires Jupyter/IPython. Excel input operations require an appropriate Excel engine, such as `openpyxl`.
 
 No separate dependency or environment file is currently included in the repository. Required packages should be installed in the Python environment used to run the notebooks.
 

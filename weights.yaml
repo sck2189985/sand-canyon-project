@@ -193,3 +193,35 @@ validation:
   use_svi: true
   use_county_rankings_for_validation: true
   compare_to_real_service_utilization: true
+
+
+##################################################
+# ACS DISABILITY COMPOSITE ANCHORS
+##################################################
+
+acs_composites:
+
+  CHILD_DEVELOPMENTAL_SUPPORT_pct:
+    POP_COGN_DISAB_0_17_pct: 0.60
+    POP_HEAR_DISAB_0_17_pct: 0.15
+    POP_VIS_DISAB_0_17_pct: 0.10
+    POP_SELFCARE_DISAB_0_17_pct: 0.15
+
+  CHILD_COMMUNICATION_SUPPORT_pct:
+    POP_COGN_DISAB_0_17_pct: 0.70
+    POP_HEAR_DISAB_0_17_pct: 0.30
+
+  CHILD_PHYSICAL_SUPPORT_pct:
+    POP_AMBL_DISAB_0_17_pct: 0.70
+    POP_SELFCARE_DISAB_0_17_pct: 0.30
+
+  ADULT_COGNITIVE_SUPPORT_pct:
+    POP_COGN_DISAB_18_64_pct: 0.70
+    POP_COGN_DISAB_65PLUS_pct: 0.30
+
+  FUNCTIONAL_SUPPORT_ADULT_pct:
+    POP_AMBL_DISAB_18_64_pct: 0.40
+    POP_AMBL_DISAB_65PLUS_pct: 0.20
+    POP_SELFCARE_DISAB_18_64_pct: 0.20
+    POP_SELFCARE_DISAB_65PLUS_pct: 0.10
+    POP_INDEP_LIVING_DISAB_18_64_pct: 0.10
